@@ -1,0 +1,8 @@
+[Unit]
+Description=Lab safety watchdog (health + RSS self-healing, oneshot)
+After=lab-safety-backend.service
+
+[Service]
+Type=oneshot
+User=mic-711on
+ExecStart=/home/mic-711on/shi_yan_shi_an_qun1/deploy/jetson/lab-watchdog.sh

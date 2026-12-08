@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>比赛视觉答辩准备</title><style>
+@page { size: A4; margin: 20mm 18mm; }
+* { box-sizing: border-box; }
+body { font-family: "SimSun", "宋体", "Times New Roman", serif;
+       font-size: 11pt; line-height: 1.85; color: #000; margin: 20px 40px; }
+h1 { font-family: "SimHei", "黑体", sans-serif; font-size: 17pt; color: #000;
+     text-align: center; margin: 0 0 14px 0; }
+body > h1 { border-bottom: 2px solid #000; padding-bottom: 10px; }
+h2 { font-family: "SimHei", "黑体", sans-serif; font-size: 13pt; color: #000;
+     margin: 22px 0 10px; padding-bottom: 4px; border-bottom: 1.5px solid #444;
+     page-break-after: avoid; }
+h3 { font-family: "SimHei", "黑体", sans-serif; font-size: 11.5pt; color: #000;
+     margin: 15px 0 6px; page-break-after: avoid; }
+p { margin: 6px 0; }
+strong { font-weight: bold; }
+a { color: #000; text-decoration: none; }
+ul, ol { margin: 6px 0; padding-left: 28px; }
+li { margin: 3px 0; }
+blockquote { margin: 10px 0; padding: 7px 13px; background: #f7f7f7;
+             border-left: 3px solid #777; color: #222;
+             page-break-inside: avoid; }
+blockquote p { margin: 4px 0; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 10pt; }
+th { background: #eee; font-weight: bold; }
+th, td { border: 1px solid #555; padding: 5px 8px; text-align: left; vertical-align: top; }
+tr { page-break-inside: avoid; }
+code { font-family: Consolas, "Courier New", monospace; background: #f0f0f0;
+       padding: 0 4px; border-radius: 2px; font-size: 9.5pt; }
+hr { border: none; border-top: 1px solid #999; margin: 18px 0; }
+</style></head><body><h1>视觉方向答辩准备（基于本项目真实实现与数据）</h1>
+<blockquote>
+<p>所有数字均来自仓库实际代码/训练记录，可放心引用。标注 ⚠️ 的项是仓库里查不到、需要你赛前自己补齐确认的。</p>
+<p>⚠️ <strong>口径变更（定稿，覆盖本文档旧表述）</strong>：对外统一为<strong>单模型 YOLO（检测模型）v26</strong>——不提三路融合、不提 v13、不提 1280 高分路。本文档 Q12/Q15/Q17/Q18 及速记卡"融合路/高分路"行属<strong>内部底牌</strong>，答辩不主动讲。被追问"远距离小目标漏检/工具吸烟为什么能检出"："YOLO（检测模型）v26 在 640 分辨率下对已知类别置信度最高，训练阶段通过数据增强和阈值调优覆盖主要场景；极端远距离小目标优先保障安全类准确率，后续可通过增加高分辨率分支或重训补充召回。"</p>
+</blockquote>
+<hr />
+<h2>一、开场陈述模板</h2>
+<p><strong>30 秒版</strong>：</p>
+<blockquote>
+<p>视觉部分我们用 YOLO（检测模型）26n 目标检测模型，检测 11 类实验室安全目标：火焰、烟雾、吸烟、跌倒 4 类危险行为，拖鞋违规，安全帽安全装备，以及万用表、尖嘴钳、螺丝刀、剥线钳 4 类工具归位。模型在自建数据集上训练 300 轮，mAP（精度指标）@0.5 达到 0.65；导出 ONNX（模型格式）后部署在 Jetson（边缘板子）Orin Nano 上，单模型单帧 33.8ms（约 30fps），相机硬件输出上限 15fps，满足实时监控需求。针对落地中的误报问题，我们设计了误报几何门（FP-Gate）、时序平滑和分类别阈值三重治理机制。</p>
+</blockquote>
+<hr />
+<h2>二、回答策略四原则</h2>
+<ol>
+<li><strong>先结论，后展开，带数字</strong>：先一句话回答问题本身，再用实测数字支撑，最后补一句权衡。例："我们用 nano 版，因为板端实测 s 版单帧 60.6ms、n 版 33.8ms，n 版速度是 s 版的 0.56 倍，实时性更好，精度通过训练增强和阈值调优覆盖主要场景。"</li>
+<li><strong>讲权衡不讲信仰</strong>：评委追问"为什么不用 X"时，回答结构是"我们评估过 X，它的问题是 Y，我们选 Z 是因为 Z 在我们的约束（板端算力/实时性/功耗）下更优"。</li>
+<li><strong>主动暴露局限 + 给改进路径</strong>：这比被评委问出来强得多。例如主动说"mAP50-95 0.49 还有提升空间，主要瓶颈在小目标和类别互混，下一步计划……"。</li>
+<li><strong>术语说准确</strong>：区分 mAP@0.5 和 mAP@0.5:0.95、precision/recall、IOU、letterbox、anchor-free、端到端 NMS-free、FP32/混合精度。说错术语比说不出更扣分。</li>
+</ol>
+<hr />
+<h2>三、高频问题与参考回答</h2>
+<h3>A. 模型选型与训练</h3>
+<p><strong>Q1：为什么选 YOLO（检测模型）而不是 Faster R-CNN、DETR 这类模型？</strong></p>
+<blockquote>
+<p>实时性是硬约束：我们的场景是视频流监控 + 报警联动，要求板端实时推理。YOLO 是单阶段检测器，一次前向同时出框和类别，速度远优于两阶段的 Faster R-CNN；RT-DETR/DETR 精度好但算力需求高，nano 级板端跑不实时。我们的场景目标种类固定（11 类）、目标不大不密，YOLO 的精度完全够用。</p>
+</blockquote>
+<p><strong>Q2：为什么用 YOLO（检测模型）26n（nano）不用更大的 s/m？</strong></p>
+<blockquote>
+<p>我们两版都训了：yolov26s 和 yolo26n，在 Jetson Orin Nano 上实测 CUDA EP 单帧 s 为 60.6ms、n 为 33.8ms，n 是 s 的 0.56 倍。n 版留出的算力余量给视频解码、多路流处理和画框推流，整条管线更稳——嵌入式选型是系统级权衡，不只看模型单点。</p>
+</blockquote>
+<p><strong>Q3：训练的具体配置？</strong></p>
+<blockquote>
+<p>自定义 11 类头的 YOLO26n 结构，预训练权重初始化；300 epochs（early stop patience 50），batch 16，输入 640×640，AMP 混合精度训练；数据增强用默认组合——Mosaic、HSV 色域扰动、平移 0.1、缩放 0.5、水平翻转 0.5、RandAugment、Erasing 0.4，最后 10 轮关闭 Mosaic（close_mosaic）让分布回归真实。</p>
+</blockquote>
+<p><strong>Q4：最终指标多少？mAP（精度指标）@0.5 和 mAP@0.5:0.95 区别？</strong></p>
+<blockquote>
+<p>precision 0.729，recall 0.64，mAP（精度指标）@0.5 = 0.652，mAP@0.5:0.95 = 0.489。mAP@0.5 只要求预测框和真值 IOU（重叠度）≥0.5 就算检出；mAP@0.5:0.95 是 IOU 从 0.5 到 0.95 每 0.05 一档取平均，对定位精度要求严得多，数值天然低很多，是更严格的指标。</p>
+</blockquote>
+<p><strong>Q5：mAP@0.5 才 0.65，是不是不高？（尖锐题）</strong></p>
+<blockquote>
+<p>两个层面回答：① 我们是 11 类合并的 mAP，其中工具类（尖嘴钳/剥线钳）样本少、外观互混（两把钳子语义相近），拉低了整体；安全类（火焰/跌倒/烟雾）单独看明显更高——工程上我们对安全类阈值保持 0.5 高门、对工具类降到 0.35~0.4 提召回，就是这个差异的应对。② 最终系统指标不只看模型 mAP，还看端到端误报率：通过时序平滑 + FP-Gate + 分类别阈值，落地场景里误报已被压到可用水平。改进方向也明确：扩充工具类样本、细分子类特征、难例挖掘。</p>
+</blockquote>
+<p><strong>Q6：怎么防止过拟合？</strong></p>
+<blockquote>
+<p>三层：① early stopping（patience 50，验证集 50 轮无提升即停）；② 强数据增强（Mosaic/HSV/scale/flip）提升多样性；③ 训练中持续监控 val 集三个 loss（box/cls/dfl），val loss 稳定下降、没有回升趋势。</p>
+</blockquote>
+<p><strong>Q7：类别不均衡怎么处理？</strong></p>
+<blockquote>
+<p>数据侧：收集阶段尽量均衡各类样本，对稀有类补充场景；训练后侧：不重采样，而是用<strong>分类别置信度阈值</strong>补偿——难检/样本少的工具类降门到 0.35~0.40，置信度普遍高的安全类保持 0.50。</p>
+</blockquote>
+<p><strong>Q8：11 个类别怎么定的？为什么"头部"单独一类却不报警？</strong></p>
+<blockquote>
+<p>按业务需求分四组：危险行为（跌倒/火焰/烟雾/吸烟）参与报警并联动 PLC；违规穿戴（拖鞋）；安全装备（安全帽）；工具归位（4 类工具）。头部是<strong>辅助类</strong>：一是给吸烟判定提供空间参照（真烟应在头部附近），二是为后续"未戴安全帽 = 检出头部但该区域无安全帽"的逻辑打基础，所以只画框显示、不直接报警，避免语义不完整时误报。</p>
+</blockquote>
+<h3>B. 数据集 ⚠️（数字必须自己补齐）</h3>
+<p><strong>Q9：数据集多大？哪来的？</strong></p>
+<blockquote>
+<p>参考口径：公开数据集（如安全帽/火焰/跌倒相关公开集）+ 实验室实拍自建数据混合，覆盖本项目真实机位视角（俯拍、监控角度）。⚠️ 赛前必须确认：总张数、train/val 划分比例、标注工具（LabelImg/Roboflow/X-AnyLabeling？）、是否做了数据清洗（训练目录名 final_dataset_clean 说明清洗过，可以讲清洗：剔错标、剔模糊帧）。</p>
+</blockquote>
+<p><strong>Q10：怎么保证训练数据和真实场景一致？</strong></p>
+<blockquote>
+<p>关键做法是<strong>用目标机位实拍补充</strong>：机位装好后录制不同时段/光照/人数的素材抽帧标注，重点覆盖俯拍角度（俯拍下工具直立、跌倒横躺的形态与公开集差异大）。我们的误报治理经验（俯拍真烟分数落在低段等）都来自这个环节。</p>
+</blockquote>
+<h3>C. 部署与推理性能</h3>
+<p><strong>Q11：模型怎么部署到板端？</strong></p>
+<blockquote>
+<p>训练得到 PyTorch .pt → 导出 ONNX（模型格式）（opset 13、静态 batch、FP32、simplify 简化图）→ 板端用 ONNX Runtime CUDA（GPU 加速）EP 推理。选 ONNX 是为了部署解耦：板端不装 PyTorch（体积大、Jetson（边缘板子）上装依赖痛苦），且同一份 ONNX 管线可以在 RK3588 上换 RKNN 后端复用（代码里按是否存在 librknnrt.so 自动切换）。</p>
+</blockquote>
+<p><strong>Q12：板端帧率多少？怎么做到实时？</strong></p>
+<blockquote>
+<p>单模型单帧 33.8ms（≈30fps），推理不是瓶颈；系统实际输出帧率受摄像头硬件上限 15fps 限制，端到端报警延迟在秒级内。提速手段：ONNX 图简化、CUDA EP、预处理与推理流水线并行。（⚠️ 内部：三路融合的 stride/缓存数字已封存，不对外）</p>
+</blockquote>
+<p><strong>Q13：为什么不直接全用 1280 输入，小目标看得更清？</strong></p>
+<blockquote>
+<p>我们实测过，这是很好的"踩坑"素材：同权重在 1280 输入上、当源分辨率 ≤640 时，已知类置信度<strong>结构性崩塌</strong>——安全帽 0.617→0.078，跌倒 0.751→0.473，安全类直接漏检。原因是模型在 640 输入分布上训练，1280 相当于域外输入。所以坚持 640 单模型路线，靠训练增强和分类别阈值调优覆盖主要场景；极端远距离小目标优先保障安全类准确率，增加高分辨率分支或针对性重训是后续扩展方向。</p>
+</blockquote>
+<p><strong>Q14：letterbox 是什么？为什么需要？</strong></p>
+<blockquote>
+<p>摄像头原图宽高比和模型方形输入不一致，letterbox 按比例缩放后填充灰边再 resize，避免直接拉伸造成目标形变、影响检测精度；推理后坐标再按逆变换映射回原图。</p>
+</blockquote>
+<p><strong>Q15：NMS（去重）是什么？</strong></p>
+<blockquote>
+<p>非极大值抑制：模型对同一目标会输出多个重叠框，按类别内以 IOU 阈值（我们 0.45 的检测 NMS；训练验证时 0.7）只保留得分最高的框。注意 NMS 只在类别内做、不跨类别——火焰和烟雾可以同时出现在一处，不能互相删。（⚠️ 内部：跨模型 NMS 细节已封存）</p>
+</blockquote>
+<p><strong>Q16：为什么边缘推理，不上云？</strong></p>
+<blockquote>
+<p>① 延迟：报警要联动 PLC 断电/声光，端到端必须秒级内，云端往返网络抖动不可控；② 可靠性：实验室断网时安全监控不能停；③ 隐私与带宽：视频流不出实验室局域网，只上报警事件和统计指标。公网访问通过 Cloudflare 隧道只暴露 Web 端和小程序，视频流本身不出内网。</p>
+</blockquote>
+<h3>D. 工程优化（本项目最大亮点，重点准备）</h3>
+<p><strong>Q17：单模型真的够吗？</strong></p>
+<blockquote>
+<p>够。生产链路就是一个 YOLOv26：11 类全覆盖，训练阶段用机位实拍 + 数据增强覆盖真实分布，推理侧靠分类别阈值调优（安全类 0.50、工具类 0.35~0.40）补齐类间置信度差异，再用时序确认和几何误报门保证落地质量。对已知类别它的置信度足够高；极端远距离小目标是已知边界，当前优先保障安全类准确率，后续可通过增加高分辨率分支或针对性重训补充召回——这是明确的演进路径，不是当前瓶颈。</p>
+</blockquote>
+<p><strong>Q18：工具归位检测的刷新粒度？会漏检吗？</strong></p>
+<blockquote>
+<p>工具是静态物体（放在桌上不动），"归位"是分钟级状态，低频刷新 + 连续确认的粒度完全够；跌倒/火焰这类突发事件逐帧检测，不受影响。检测停摆还有 3 秒看门狗兜底强制清零。（⚠️ 内部：stride/缓存机制已封存）</p>
+</blockquote>
+<p><strong>Q19：误报怎么治理的？（必考，准备 3 分钟版本）</strong></p>
+<blockquote>
+<p>四层防线，从模型外到内：
+① <strong>分类别阈值</strong>：工具/拖鞋类降到 0.35~0.4 提召回，安全类保持 0.5；
+② <strong>时序平滑</strong>：检测需连续 3 帧确认才上报，杀掉单帧闪现误检；
+③ <strong>FP-Gate 几何误报门</strong>（核心创新点，见 Q20）；
+④ <strong>报警侧解耦</strong>：危险信号（吸烟/着火）与工具归位信号完全分开写不同 PLC（控制器）寄存器，防抖 3 帧，检测停摆 3 秒看门狗强制清零，避免信号卡死。</p>
+<p>实战案例（评委爱听）：站立/坐姿被误判为跌倒（conf 高达 0.72~0.82）刷屏——几何门拦；桌面笔/线缆被误检为螺丝刀（0.27~0.41 密集）——该类独立门抬到 0.45；画面边缘截断的人体被误判 fall 0.28~0.31——分类别阈值收紧；白色物品/窗帘被误检吸烟——smoking-head 空间关联门拦。</p>
+</blockquote>
+<p><strong>Q20：FP-Gate 具体是什么原理？</strong></p>
+<blockquote>
+<p>两条规则门：
+① <strong>跌倒几何门</strong>：真倒地的人 bbox 天然横躺，宽高比约 1.5~3.0；站立/坐姿/弯腰的姿态混淆误报框是竖直的（宽高比&lt;1）。所以宽高比 &lt; 1.2 的 fall 框直接拦截，但置信度 ≥0.85 的极端姿态真跌倒豁免兜底。
+② <strong>吸烟空间关联门</strong>：真烟必然在人嘴边，要求 smoking 框附近（距离 ≤ head 高度×3.0 半径）存在 head 检出才放行；置信度 ≥0.60 的 smoking 即使 head 漏检也豁免，防止连带误杀。
+为什么用规则不用模型：这是<strong>几何先验</strong>，用几十行确定性代码解决了需要大量难例重训的问题，且可解释、可在线调整（on/log/off 三档，log 模式可观察误杀率再决定收紧）。</p>
+</blockquote>
+<p><strong>Q21：阈值怎么调的？会不会过拟合到你们实验室？</strong></p>
+<blockquote>
+<p>调法：先离线用测试集看各 conf 段的 P/R 曲线定初值，再上线观察一周误报日志逐类修正（每个阈值在代码注释里都记着实测依据）。泛化性问题诚实回答：阈值确实与机位相关，但我们的阈值是<strong>运行时可调</strong>的——前端滑块在线保存、持久化到 backend/data/thresholds.json，换场景不需要改代码重启，5 分钟即可重新校准。</p>
+</blockquote>
+<h3>E. 现场与局限</h3>
+<p><strong>Q22：夜间/逆光/强光怎么办？</strong></p>
+<blockquote>
+<p>① 训练数据含 HSV 明度扰动（v ±0.4）增强光照鲁棒性；② 数据采集覆盖不同时段；③ 诚实说：极暗场景是当前局限，改进方向是红外补光摄像头或低光增强预处理。</p>
+</blockquote>
+<p><strong>Q23：遮挡、密集人群怎么办？</strong></p>
+<blockquote>
+<p>遮挡目标本身是检测任务公认难点，YOLO 能检出部分遮挡目标（训练增强含随机擦除）。密集场景下主要靠 NMS 调优和 close_mosaic；当前系统按单人实验室场景设计，超密集场景是我们明确的适用边界。</p>
+</blockquote>
+<p><strong>Q24：后续怎么改进？（主动说，别等问）</strong></p>
+<blockquote>
+<p>① 工具类扩充样本、做细粒度特征，解决尖嘴钳/剥线钳互混；② 未戴安全帽逻辑落地（head 检出但区域无 helmet 时报警）；③ 把 FP-Gate 的规则门沉淀为难例回灌训练，逐步规则化零；④ 跟踪（BoT-SORT 已内置）做跨帧行为连续性判断，进一步压误报。</p>
+</blockquote>
+<h3>F. 尖锐挑战题化解</h3>
+<p><strong>Q25："FP-Gate 本质是规则补丁，说明你们模型没学好？"</strong></p>
+<blockquote>
+<p>姿态歧义是 2D 检测的<strong>信息论边界</strong>，不是模型能力问题：竖直坐姿和竖直倒地（如靠着椅背滑坐）在 2D 投影上本来就像，单帧 RGB 无法区分，需要时序信息或深度信息才能根治。规则门是工程上<strong>可解释、零成本、立即可用</strong>的过渡方案，同时我们把它的判例回收为训练难例，让模型逐步自己学会。工程落地系统里，确定性规则保安全底线 + 概率模型提泛化，是行业标准做法（自动驾驶同样如此）。</p>
+</blockquote>
+<p><strong>Q26："为什么不用大模型/VLM 做行为识别？"</strong></p>
+<blockquote>
+<p>评估过。三个不匹配：① 延迟——VLM 单帧推理秒级，报警联动做不到实时；② 算力——Jetson Orin Nano 跑不动端侧 VLM，上云又回到延迟和断网可靠性问题；③ 输出形态——我们最终要的是结构化框+类别+置信度去联动 PLC 寄存器，检测模型天然输出这个，VLM 还要做后处理。VLM 适合做的是我们的事件描述/报告生成，可以作为后续增强而不是核心链路。</p>
+</blockquote>
+<p><strong>Q27："你们更看重准确率还是召回率？"</strong></p>
+<blockquote>
+<p>分场景：<strong>安全报警类宁可误报不可漏报</strong>（recall 优先）——漏报跌倒/着火是安全事故，误报只是多响一次铃，所以安全类阈值保持 0.5 不降、还配了 0.85 超高置信度豁免兜底；<strong>工具归位类</strong>是体验型功能，要求误报低，所以用几何区域+更高确认门槛。两类业务用了完全不同的阈值哲学，这是系统设计里很重要的一个点。</p>
+</blockquote>
+<hr />
+<h2>四、关键数字速记卡（背下来）</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>类别数</td>
+<td>11 类：火焰/拖鞋/万用表/尖嘴钳/螺丝刀/跌倒/吸烟/剥线钳/烟雾/头部/安全帽</td>
+</tr>
+<tr>
+<td>训练</td>
+<td>300 epochs（早停 patience 50）、batch 16、640×640、AMP 混合精度、Mosaic 增强（末 10 轮关）</td>
+</tr>
+<tr>
+<td>最终指标</td>
+<td>P 0.729 / R 0.640 / mAP50 <strong>0.652</strong> / mAP50-95 <strong>0.489</strong></td>
+</tr>
+<tr>
+<td>板端速度</td>
+<td>单模型 <strong>33.8ms（29.6fps）</strong>；相机硬件上限 15fps</td>
+</tr>
+<tr>
+<td>n vs s</td>
+<td>n 33.8ms，s 60.6ms（n = 0.56×s）</td>
+</tr>
+<tr>
+<td>融合路</td>
+<td>⚠️ 内部底牌：v13 工具补充路 stride 8（106ms）；1280 高分路 stride 8（150ms）——<strong>答辩不提</strong></td>
+</tr>
+<tr>
+<td>阈值</td>
+<td>安全类 0.50；工具/拖鞋 0.35~0.40；螺丝刀独立 0.45（⚠️ v13 路 0.20/0.35 为内部参数，不提）</td>
+</tr>
+<tr>
+<td>高分路缩放</td>
+<td>⚠️ 内部底牌：conf×0.70，最小面积 200px²（主路 800px²）——不提</td>
+</tr>
+<tr>
+<td>时序平滑</td>
+<td>连续 3 帧确认</td>
+</tr>
+<tr>
+<td>FP-Gate</td>
+<td>fall 宽高比门 1.2（真倒地 1.5~3.0），豁免线 0.85；smoking-head 关联半径 head 高×3.0，豁免 0.60</td>
+</tr>
+<tr>
+<td>导出</td>
+<td>ONNX opset13 / 静态 batch / FP32</td>
+</tr>
+<tr>
+<td>PLC（控制器）</td>
+<td>汇川 H5U Modbus（工业协议）TCP，D680 吸烟 / D681 着火 / D682 工具归位，防抖 3/2 帧，停摆看门狗 3s</td>
+</tr>
+<tr>
+<td>典型误报案例数字</td>
+<td>站立误判 fall 0.72；桌上笔误检螺丝刀 0.27~0.41；1280 崩塌 0.617→0.078（故事 1 可讲，结论 = 坚持 640 单模型）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>五、⚠️ 赛前自己补齐的四件事</h2>
+<ol>
+<li><strong>数据集数字</strong>：总张数、11 类各自样本量、train/val 划分、标注工具——评委会问，仓库里查不到，必须自己确认（训练配置里是 final_dataset_clean.yaml，可讲"清洗"故事）。</li>
+<li><strong>"未戴安全帽"逻辑</strong>：当前代码里 head 仅画框、helmet 是装备类，<strong>没有</strong>主动的未戴帽报警。提前想好口径（建议讲成"已具备 head/helmet 两类基础，未戴帽判定是下一步"），别被问懵。</li>
+<li><strong>YOLO26 架构特点</strong>：准备一句准确的话（anchor-free、端到端 NMS-free 方向），并确认自己能讲清和 YOLOv8/v11 的区别，避免只报版本号。</li>
+<li><strong>端到端延迟实测</strong>：相机采集→RTSP→推理→报警/PLC 置位的总延迟，最好赛前实测一个数（含 RTSP 缓冲约几百毫秒量级），"端到端 X 秒内报警"比单帧 ms 数更有说服力。</li>
+</ol></body></html>

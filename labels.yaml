@@ -1,0 +1,65 @@
+# 实验室安全检测标签配置
+# 共11个类别，按 YOLO26 训练顺序（yolo26n_11cls2 与 yolov26s 同名同序，两者可互换）
+# 当前权重: 模型/yolo26n_11cls2/weights/yolo26n_best.pt (导出 onnx: 模型/yolov26n_best.onnx)
+# 历代权重: 模型/yolov26_jie_gou_tu/weights/yolov26best.pt -> 模型/yolov26s_best.onnx（板端留存可回退）
+#
+# ⚠️ 类别顺序与旧 yolov13n(9类) 完全不同，两套模型切勿混用同一份标签：
+#      旧 2:safetyhelmet / 7:fallen   ->   新 10:helmet / 5:fall
+#      新增 8:smoke(烟雾，参与报警) 与 9:head(头部，仅显示不报警)
+#    切换模型时必须同步修改：
+#      backend/app/config.py            MODEL_PATH + CLASS_THRESHOLDS(按 id)
+#      backend/app/services/alarm_service.py   报警级别 + PLC ALARM_TYPE_MAP
+#      backend/app/services/influx_service.py  ZH_TO_FIELD 英文别名
+#      frontend/src/pages/CameraMonitor/index.tsx  DETECTION_CLASSES
+#      app/pages/index/index.vue、app/pages/message/message.vue  颜色与中文名
+
+# 检测类别（ID: 英文名称）
+names:
+  0: flame           # 火焰
+  1: flipflop        # 拖鞋
+  2: multimeter      # 万用表
+  3: longnosepliers  # 尖嘴钳
+  4: screwdriver     # 螺丝刀
+  5: fall            # 跌倒（旧模型类名为 fallen）
+  6: smoking         # 吸烟
+  7: wirestripper    # 剥线钳
+  8: smoke           # 烟雾（新增，火灾类危险）
+  9: head            # 头部（新增，仅画框显示，不报警）
+  10: helmet         # 安全帽（旧模型类名为 safetyhelmet）
+
+# 中文映射
+names_zh:
+  flame: 火焰
+  flipflop: 拖鞋
+  multimeter: 万用表
+  longnosepliers: 尖嘴钳
+  screwdriver: 螺丝刀
+  fall: 跌倒
+  smoking: 吸烟
+  wirestripper: 剥线钳
+  smoke: 烟雾
+  head: 头部
+  helmet: 安全帽
+
+# 危险类别（需要报警）
+danger_classes:
+  - fall      # 跌倒
+  - flame     # 火焰
+  - smoke     # 烟雾
+  - smoking   # 吸烟
+
+# 工具类别（用于工具归位检测）
+tool_classes:
+  - multimeter      # 万用表
+  - longnosepliers  # 尖嘴钳
+  - screwdriver     # 螺丝刀
+  - wirestripper    # 剥线钳
+
+# 安全装备类别
+safety_equipment:
+  - helmet    # 安全帽
+
+# 违规类别
+violation_classes:
+  - flipflop  # 拖鞋
+  - smoking   # 吸烟

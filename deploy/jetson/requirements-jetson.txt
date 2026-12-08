@@ -1,0 +1,19 @@
+# ============================================================
+# Jetson Orin Nano 依赖锁定 (Ubuntu 20.04 / Python 3.8.10)
+# ------------------------------------------------------------
+# 旧板 RK3588(Ubuntu22.04/Py3.10) 的版本过新，多数要求 Python>=3.9，
+# 无法在目标板 Python 3.8 安装，故降级为 3.8 可用的最后兼容版本。
+# 推理：无 RKNN NPU -> 使用 ONNX Runtime CPU（detector.py 自动回退）。
+# ============================================================
+fastapi==0.110.3
+starlette==0.37.2
+pydantic==2.7.4
+uvicorn==0.29.0
+websockets==12.0
+python-multipart==0.0.9
+numpy==1.24.4
+opencv-python-headless==4.9.0.80
+onnxruntime==1.16.0
+Pillow==10.4.0
+PyYAML==6.0.1
+SQLAlchemy==2.0.30

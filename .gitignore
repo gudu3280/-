@@ -1,0 +1,37 @@
+# Dependencies / build output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+unpackage/
+**/unpackage/
+*.egg-info/
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Runtime artifacts and logs
+logs/
+**/logs/
+artifacts/tmp/
+artifacts/*.log
+*.log
+
+# Large binaries and archives
+*.rar
+*.zip
+*.7z
+*.whl
+*.onnx
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

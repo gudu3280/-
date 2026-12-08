@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>简历面试_吃透清单</title><style>
+@page { size: A4; margin: 20mm 18mm; }
+* { box-sizing: border-box; }
+body { font-family: "SimSun", "宋体", "Times New Roman", serif;
+       font-size: 11pt; line-height: 1.85; color: #000; margin: 20px 40px; }
+h1 { font-family: "SimHei", "黑体", sans-serif; font-size: 17pt; color: #000;
+     text-align: center; margin: 0 0 14px 0; }
+body > h1 { border-bottom: 2px solid #000; padding-bottom: 10px; }
+h2 { font-family: "SimHei", "黑体", sans-serif; font-size: 13pt; color: #000;
+     margin: 22px 0 10px; padding-bottom: 4px; border-bottom: 1.5px solid #444;
+     page-break-after: avoid; }
+h3 { font-family: "SimHei", "黑体", sans-serif; font-size: 11.5pt; color: #000;
+     margin: 15px 0 6px; page-break-after: avoid; }
+p { margin: 6px 0; }
+strong { font-weight: bold; }
+a { color: #000; text-decoration: none; }
+ul, ol { margin: 6px 0; padding-left: 28px; }
+li { margin: 3px 0; }
+blockquote { margin: 10px 0; padding: 7px 13px; background: #f7f7f7;
+             border-left: 3px solid #777; color: #222;
+             page-break-inside: avoid; }
+blockquote p { margin: 4px 0; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 10pt; }
+th { background: #eee; font-weight: bold; }
+th, td { border: 1px solid #555; padding: 5px 8px; text-align: left; vertical-align: top; }
+tr { page-break-inside: avoid; }
+code { font-family: Consolas, "Courier New", monospace; background: #f0f0f0;
+       padding: 0 4px; border-radius: 2px; font-size: 9.5pt; }
+hr { border: none; border-top: 1px solid #999; margin: 18px 0; }
+</style></head><body><h1>简历吃透清单（嵌入式 AI 边缘计算方向）</h1>
+<blockquote>
+<p>原则：<strong>简历上每一句话都是钩子</strong>，面试官拿着它问，写上去的词必须能讲两层深。本清单覆盖简历全部内容；视觉比赛项目的技术细节见《视觉知识_吃透清单》，两份配合用。标注 ⚠️ 的是你自己的项目细节，只有你能填，面试前必须补齐。</p>
+<p>⚠️ <strong>统一口径</strong>：比赛项目对外只讲<strong>单模型 YOLO（检测模型）v26</strong>——不提三路融合、v13、1280（详见《视觉项目_简历面试.md》顶部）。能力归因到"训练增强 + 阈值调优"，扩展方向说"增加高分辨率分支或重训"。</p>
+</blockquote>
+<h2>一、岗位与策略</h2>
+<p>目标岗位：嵌入式工程师（AI 边缘计算方向）。面试构成大概率是四块：Linux/嵌入式基础、模型部署与量化、项目深挖、Python 基础。</p>
+<p>你的主线优势：三个项目全部围绕"<strong>模型 → 边缘端落地</strong>"一条线（导出 → 量化 → 部署 → 排查 → 优化）。讲任何项目都往这条线上收，塑造"我就是干端侧部署的"人设，别发散。</p>
+<h2>二、技能栏逐条吃透</h2>
+<h3>1. "熟练掌握 Python 编程与调试"</h3>
+<p>会怎么问：GIL 是什么？多线程和多进程怎么选？你项目里哪里用到了？
+接法：GIL 让同一时刻只有一个线程执行 Python 字节码，CPU 密集型用多进程、IO 密集型用多线程。真实例子：我们的采集线程（IO，等 RTSP 帧）和推理线程（GPU 计算）分离，就是多线程场景；真遇到 CPU 瓶颈就上多进程或下移到 C/CUDA。
+再追：调试手段？→ logging 分级日志（我们靠 journalctl 日志定位过一堆问题）、断点/pdb、逐段计时定位瓶颈。
+<strong>自测</strong>：GIL 对多线程意味着什么？你的项目里哪个环节是 IO 密集、哪个是计算密集？</p>
+<h3>2. "熟悉 RK3588、Jetson（边缘板子）Orin Nano 等边缘开发板"</h3>
+<p>必考对比题，做一张嘴边表：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>RK3588</th>
+<th>Jetson Orin Nano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>算力单元</td>
+<td>6T NPU，只吃 INT8</td>
+<td>1024 核 CUDA GPU，FP32/FP16/INT8 都行</td>
+</tr>
+<tr>
+<td>推理引擎</td>
+<td>RKNN（转换时量化）</td>
+<td>ONNX（模型格式）Runtime / TensorRT</td>
+</tr>
+<tr>
+<td>模型格式</td>
+<td>.onnx → rknn（必须量化+适配）</td>
+<td>.onnx 直接跑</td>
+</tr>
+<tr>
+<td>适合</td>
+<td>功耗敏感、成本敏感</td>
+<td>算力余量大、生态熟</td>
+</tr>
+<tr>
+<td>坑</td>
+<td>算子覆盖有限、量化掉精度</td>
+<td>依赖安装麻烦、功耗高</td>
+</tr>
+</tbody>
+</table>
+<p>真实经历挂靠：我们同一套 ONNX（模型格式）管线在 RK3588 用 RKNN 后端、在 Jetson（边缘板子）用 CUDA（GPU 加速）EP，代码自动检测切换——这就是"熟悉两家部署流程"的证明。</p>
+<p><strong>自测</strong>：两家推理引擎的工作流差异？RKNN 为什么必须量化、ONNX Runtime 为什么不用？</p>
+<h3>3. "模型导出、量化压缩"（简历最重的词，必被追）</h3>
+<p><strong>导出</strong>：.pt → ONNX（模型格式）的流程：加载权重 → 构造固定尺寸 dummy 输入 → torch.onnx.export（opset 13、静态 batch）→ onnxsim 简化图 → 用 onnxruntime 跑一遍对比 PyTorch 输出，误差 &lt;1e-5 才算导出成功。</p>
+<p><strong>量化</strong>：为什么量化——INT8 相对 FP32 存储省 4 倍、带宽省 4 倍，且 RK3588 NPU 只支持 INT8 计算。两条路线：PTQ（训练后量化，拿几百张校准图跑一遍统计每层分布，简单快速，可能掉精度）和 QAT（量化感知训练，训练中模拟量化，精度好但成本高）。粒度：per-tensor vs per-channel（后者精度更好）。</p>
+<p><strong>掉精度怎么办</strong>（追问链）：先看哪几层掉的（逐层对比 FP32/INT8 输出）→ 换校准集让分布贴近真实输入 → 敏感层回退 FP16（混合量化）→ 最后才 QAT。</p>
+<p>⚠️ <strong>你的口径</strong>：INT8 量化实践在 RK3588 线——RKNN 转换时做 PTQ 量化 + 校准集。Jetson（边缘板子）生产检测模型是 FP32 ONNX（模型格式）+ CUDA（GPU 加速）EP（算力够，没必要再压）。两句话讲清两条线，别含糊。</p>
+<p><strong>自测</strong>：PTQ 和 QAT 区别？校准集是什么、怎么选？量化为什么省时间（带宽而非算力）？</p>
+<h3>4. "部署问题排查与性能优化"</h3>
+<p>方法论先行：分层计时定位——把 预处理 → 推理 → 后处理 各段打点，看瓶颈在哪段再动手。我们真实案例：
+- 推理段慢：cuDNN 算子搜索策略设成 EXHAUSTIVE 导致启动后卡顿 → 换策略；
+- 采集段慢：忙轮询吃满 CPU → 改条件等待；
+- 架构级：低频任务错峰调度 + 结果缓存摊薄耗时（⚠️ 三路融合细节不对外，按单模型口径讲）。
+内存：边缘端关注 RSS 增长趋势，有泄漏会触发 OOM killer；我们加了 RSS 趋势接口监控。</p>
+<p><strong>自测</strong>：拿到一个"端侧 fps 低"的问题，你的排查步骤是什么？（先分段计时，别瞎猜）</p>
+<h2>三、项目一：AIoT 大赛金牌（简历原句逐个拆）</h2>
+<p>简历技术要点四句话，每句都是钩子：</p>
+<ol>
+<li><strong>"完成模型 ONNX 导出与 INT8 量化压缩"</strong> → 量化口径见技能栏第 3 条；导出细节见视觉清单第 13 条。</li>
+<li><strong>"移植部署至边缘硬件"</strong> → 追问"两家板子部署流程差异" → 技能栏第 2 条对比表。</li>
+<li><strong>"排查优化端侧推理内存占用与延迟"</strong> → 技能栏第 4 条方法论 + 案例。</li>
+<li><strong>"完成模型与 PLC 设备、业务系统软硬联调，稳定性测试"</strong> → Modbus TCP 写 D680/D681/D682、防抖 + 停摆看门狗、7×24 跑稳定性靠 systemd 守护 + RSS 监控 + 看门狗自愈。深挖视觉部分 → 视觉吃透清单。</li>
+</ol>
+<p><strong>自测</strong>：稳定性测试测什么？（长跑内存不涨、无异常重启、报警链路不卡死、断网断流自恢复）</p>
+<h2>四、项目二：荔枝果梗语义分割与三维定位（省三）</h2>
+<h3>1. 语义分割基础（必考概念）</h3>
+<p>分类 = 整图一个标签；检测 = 框级；<strong>分割 = 像素级</strong>，每个像素归类。
+经典结构要能讲一个：U-Net——编码器逐层下采样提语义、解码器逐层上采样回分辨率、<strong>跳跃连接</strong>把浅层细节接给深层（分割细节靠它）。边缘端常用轻量化：BiSeNet / PP-LiteSeg（双路：空间细节路 + 语义路）。
+评估指标 <strong>mIoU</strong>：混淆矩阵 → 每类 IoU = 对角线/（行+列-对角线）→ 平均。和检测的 mAP 完全不同，别说混。</p>
+<p><strong>自测</strong>：分割和检测输出区别？mIoU 和 mAP 区别？跳跃连接为什么需要？</p>
+<h3>2. 深度信息 → 三维采摘点（简历写了"深度解算"，会追）</h3>
+<p>链路：RGB 分割出果梗像素 → 深度相机取该像素深度 → 像素坐标 (u,v) 用<strong>相机内参</strong>逆投影到相机坐标系三维点 → 经<strong>外参/手眼标定</strong>转到机械臂基坐标系 → 上层规划。
+关键概念：内参矩阵（焦距+主点）、深度图与 RGB 图的对齐、手眼标定（相机和机械臂的固定变换）。</p>
+<p>⚠️ 补齐：用的什么深度相机（RealSense？）、内参怎么标的、精度多少厘米。</p>
+<p><strong>自测</strong>：像素坐标怎么变成机械臂能用的三维坐标？分几步、每步靠什么参数？</p>
+<h3>3. 简历原句钩子</h3>
+<ul>
+<li>"模型导出与格式转换、推理引擎适配与算子优化" → 大概率是 RKNN 线：算子不支持的处理见项目三第 2 条，口径保持一致。</li>
+<li>"统计分割精度与推理耗时，验证鲁棒性" → 测试集指标 + 不同光照/遮挡子集分别测 + 连续运行 fps。</li>
+<li>"对接上层决策模块，调试坐标映射与数据接口" → 接口形态（socket/共享内存/文件？⚠️ 补）、坐标误差怎么定位（可视化投影点 vs 真值）。</li>
+</ul>
+<p>⚠️ 必补数字：分割模型名、输入分辨率、mIoU、单帧耗时、部署硬件。<strong>一个数字都报不出，项目就废了。</strong></p>
+<h2>五、项目三：YOLOv12 荔枝成熟度检测（省三，你是队长）</h2>
+<h3>1. YOLOv12 会怎么被问</h3>
+<p>"为什么用 YOLOv12？" → 当时的选型理由（⚠️ 想好：可能是当时最新/社区支持好/精度合适）。本质别慌：YOLO 系都是单阶段检测器，anchor-free 方向，讲清通用架构 + 你项目里的实际表现就稳。再追和 YOLOv8 区别 → 诚实答到你知道的层面（注意力机制引入等），不知道就说不深究过内部差异，重点是部署表现。</p>
+<h3>2. "解决算子不支持等问题"（必追，准备具体例子）</h3>
+<p>边缘推理引擎算子覆盖有限，通用解法四选一：① 换等价算子组合（如某激活不支持→用组合替代）；② 升级推理引擎版本；③ 改模型结构（导出前替换模块）；④ 引擎自定义算子（成本最高）。
+⚠️ 想好你的具体案例：哪个算子、什么报错、用了哪条解法。面试官就等你讲"具体哪个算子"。</p>
+<h3>3. "端侧实测准确率、召回率与帧率" / "输出部署测试报告"</h3>
+<p>口径：测试集标注 → 混淆矩阵 → 每类 P/R/mAP；帧率 = 连续运行 500 帧计时统计（说清含不含前后处理）。报告内容：环境、指标、瓶颈分析、建议——这就是"工程规范度"加分项。
+⚠️ 补数字：几类成熟度、mAP@0.5、硬件、fps。</p>
+<h3>4. 队长职责（行为题素材）</h3>
+<p>分工怎么分、进度怎么推、验收材料怎么交付。准备一个 30 秒版本：按"模型组/部署组/测试组"分 → 每周对齐指标 → 最终以部署测试报告+现场演示验收。</p>
+<h2>六、主修课程吃透（写了就可能被问，答法：概念一句话 + 挂项目实例）</h2>
+<h3>1. Linux 操作系统（嵌入式岗重点，最可能深追）</h3>
+<p>必会：进程 vs 线程（资源分配单位 vs 调度单位；进程隔离、线程共享内存）、进程间通信（管道/共享内存/socket——我们前后端 HTTP 和 WebSocket 就是 socket）、常用命令（ps/top/journalctl/grep/systemctl）、文件权限 rwx。
+挂真实经历：我们后端用 systemd 管理（lab-safety-backend 服务，开机自启、崩溃自动拉起），日志用 journalctl 查——这就是"会用 Linux"的最强证明，比背命令强一百倍。
+交叉编译：在 x86 主机编出 aarch64 可执行文件（板子算力弱/环境不全），工具链前缀 aarch64-linux-gnu-。
+<strong>自测</strong>：进程和线程区别？systemd 服务怎么配开机自启和自动重启？交叉编译为什么需要？</p>
+<h3>2. 机器学习基础</h3>
+<p>一句话级：过拟合/欠拟合（训练好验证差 = 过拟合 → 正则/增强/早停）、三类数据集（train/val/test）、梯度下降（沿负梯度更新参数降 loss）、CNN（卷积提特征 + 池化降维）。
+全部能挂到项目：早停和增强我们真实在用（视觉清单第 8/10 条）。
+<strong>自测</strong>：过拟合怎么发现、怎么治？</p>
+<h3>3. 大模型应用开发 / AI Agent（简历写了，必被问）</h3>
+<p>最低限度要能讲：
+- LLM：Transformer 生成式模型，按 token 预测下一个词；
+- Prompt 工程 vs 微调 vs RAG 的取舍：Prompt 便宜快速、RAG 治"知识过时/私有知识"（检索向量库 + 拼上下文 + 生成）、微调治"风格/格式"成本高；
+- Agent = LLM + 工具调用循环（感知 → 思考 → 调工具 → 观察 → 再思考）。</p>
+<p>挂项目素材：比赛的 DeepSeek 安全智能体——汇聚车间多源数据（检测统计、环境、报警），组装 Prompt 让大模型生成安全分析报告。架构就是"数据汇聚 → Prompt 组装 → 生成"，没上 RAG（数据量小、实时性要求高）。⚠️ 和队友对齐智能体实际实现，别各说各话。</p>
+<p><strong>自测</strong>：RAG 解决什么问题？三步流程？Agent 和普通 LLM 调用区别？</p>
+<h2>七、通用嵌入式基础（简历没写但岗位会问，备一手）</h2>
+<ul>
+<li>边缘端为什么关注内存：内存小，吃满触发 OOM killer 直接杀进程——所以长跑服务要监控 RSS 趋势（我们有真实实践）。</li>
+<li>没有 IDE 断点怎么调试：分级日志 + journalctl、top/ps 看资源、逐段计时。边缘端调试主要靠日志，这是和 PC 开发最大的区别。</li>
+<li>SSH/SFTP 远程开发：板子在局域网，日常 ssh 上去改代码重启服务（我们全套工具链就是这么跑的）。</li>
+</ul>
+<h2>八、诚实红线与口径统一</h2>
+<ol>
+<li><strong>两条部署线别打架</strong>：Jetson（边缘板子）线 = FP32 ONNX（模型格式）+ CUDA（GPU 加速）EP（算力够不量化）；RK3588 线 = RKNN + INT8 PTQ。被问"你 INT8 量化掉的精度"就答 RK3588 线，答不上具体数字就说量级和校准方法，别现场编 Jetson 量化数字。</li>
+<li><strong>简历项目名与演讲稿名字不同</strong>（简历："工业设备互联与边缘协同产线安全感知系统"；演讲："化工车间安全巡检系统"）——同一项目的两个包装。面试前统一成简历版，避免面试官对照材料时疑惑。</li>
+<li><strong>⚠️ 数字必须补齐</strong>：荔枝两个项目的模型名、指标、硬件、耗时——报不出数字的项目等于没做。</li>
+<li><strong>"熟练掌握 Python"</strong> 会被抓细节：GIL/多线程/调试这三题必须张口就来。</li>
+<li>四份文档数字以速记卡为准（33.8ms ≈ 30fps / 65.2%），别出现两个版本；fps 不再说 13~15（内部融合数字），说单模型 30fps 或相机上限 15fps。</li>
+<li><strong>单模型口径</strong>：不主动提三路融合/1280/v13；被问“单模型够吗/远距离漏检怎么办”按统一口径答（见《视觉项目_简历面试.md》顶部）。</li>
+</ol>
+<h2>九、自测总表（面试前一晚过一遍，答不上回上文）</h2>
+<ol>
+<li>PTQ 和 QAT 区别？校准集怎么选？</li>
+<li>RK3588 和 Jetson 部署流程差异（至少三点）？</li>
+<li>.pt → ONNX 的完整流程 + 怎么验证导出正确？</li>
+<li>端侧 fps 低，排查步骤？</li>
+<li>INT8 量化为什么快？（带宽）</li>
+<li>量化掉精度，处理顺序？</li>
+<li>分割/检测/分类输出区别？mIoU 和 mAP？</li>
+<li>U-Net 跳跃连接的作用？</li>
+<li>像素坐标 → 机械臂三维坐标，分几步？</li>
+<li>YOLOv12 项目里"算子不支持"具体怎么解决的？</li>
+<li>稳定性测试测什么？</li>
+<li>进程 vs 线程？IPC 方式举三个？</li>
+<li>systemd 怎么配自启 + 崩溃拉起？</li>
+<li>交叉编译是什么、为什么需要？</li>
+<li>GIL 是什么、多线程多进程怎么选？</li>
+<li>过拟合怎么发现怎么治？</li>
+<li>RAG 三步流程？和微调怎么选？</li>
+<li>Agent 和普通 LLM 调用的区别？</li>
+<li>OOM killer 是什么、怎么防？</li>
+<li>边缘端没 IDE 断点，怎么调试？</li>
+</ol></body></html>

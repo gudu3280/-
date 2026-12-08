@@ -1,0 +1,176 @@
+.system-config-page {
+  height: 100%;
+  padding: 16px;
+  background: #f0f2f5;
+  overflow-y: auto;
+}
+
+.system-config-page.loading-page,
+.system-config-page.error-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 信息卡片 */
+.info-card {
+  height: 100%;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.info-card .ant-card-head {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 12px 16px;
+  min-height: auto;
+}
+
+.info-card .ant-card-head-title {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.info-card .ant-card-body {
+  padding: 16px;
+}
+
+/* 使用率部分 */
+.usage-section {
+  margin-top: 8px;
+}
+
+.usage-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+/* 温度部分 */
+.temperature-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.temp-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.temp-name {
+  width: 80px;
+  font-size: 12px;
+  color: #666;
+}
+
+.temp-value {
+  width: 60px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.temp-item .ant-progress {
+  flex: 1;
+}
+
+/* 磁盘部分 */
+.disk-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.disk-item {
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 6px;
+}
+
+.disk-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.disk-mount {
+  font-weight: 500;
+  color: #333;
+}
+
+.disk-size {
+  font-size: 12px;
+  color: #666;
+}
+
+/* 网络部分 */
+.network-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.network-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #fafafa;
+  border-radius: 6px;
+}
+
+.network-name {
+  display: flex;
+  align-items: center;
+}
+
+.network-ip {
+  font-family: monospace;
+  color: #333;
+}
+
+/* NPU部分 */
+.npu-section {
+  padding: 8px 0;
+}
+
+.npu-status {
+  text-align: center;
+  padding: 16px 0;
+}
+
+/* 运行时间部分 */
+.uptime-section {
+  text-align: center;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 6px;
+}
+
+.uptime-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.uptime-value {
+  font-size: 18px;
+  font-weight: 500;
+  color: #1890ff;
+}
+
+/* 系统信息网格 */
+.system-info-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* 描述列表样式 */
+.info-card .ant-descriptions-item-label {
+  color: #666;
+}
+
+.info-card .ant-descriptions-item-content {
+  color: #333;
+}

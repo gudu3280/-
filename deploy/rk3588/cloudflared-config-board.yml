@@ -1,0 +1,7 @@
+tunnel: e079b981-89c7-46a4-84b6-ae4154a327b4
+credentials-file: /etc/cloudflared/e079b981-89c7-46a4-84b6-ae4154a327b4.json
+
+ingress:
+  - hostname: lab.chegjiaxi.xyz
+    service: http://localhost:80
+  - service: http_status:404

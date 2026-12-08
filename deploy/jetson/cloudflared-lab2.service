@@ -1,0 +1,12 @@
+[Unit]
+Description=Cloudflare Tunnel lab2 (lab2.chegjiaxi.xyz -> localhost:80)
+After=network.target nginx.service lab-safety-backend.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/cloudflared --no-autoupdate tunnel --config /etc/cloudflared/config-lab2.yml run lab2
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

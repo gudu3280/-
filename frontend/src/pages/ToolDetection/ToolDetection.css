@@ -1,0 +1,321 @@
+.tool-detection {
+  height: 100%;
+  display: flex;
+  overflow: hidden;
+}
+
+.tool-detection .ant-row {
+  flex: 1;
+  margin: 0 !important;
+  display: flex;
+}
+
+.tool-detection .ant-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 左侧面板 - 可滚动 */
+.tool-detection .ant-col:first-child {
+  height: 100%;
+  overflow-y: auto;
+  padding-bottom: 16px;
+}
+
+/* 右侧视频区域 - 固定高度 */
+.tool-detection .ant-col:last-child {
+  height: 100%;
+  position: sticky;
+  top: 0;
+}
+
+.camera-list-card {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.camera-list-card .ant-card-body {
+  overflow-y: auto;
+}
+
+.video-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-card .ant-card-body {
+  flex: 1;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 视频和检测面板容器 */
+.video-wrapper {
+  height: 100%;
+  display: flex;
+  gap: 16px;
+}
+
+/* 右侧面板容器 */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  width: 280px;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.video-container {
+  flex: 1;
+  position: relative;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-container.danger {
+  border: 3px solid #ff4d4f;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 77, 79, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 79, 0);
+  }
+}
+
+.video-stream {
+  width: 100%;
+  height: 100%;
+  /* contain: 完整显示整帧、保持原始宽高比(不裁切不拉伸)；检测画面必须看到全视野 */
+  object-fit: contain;
+}
+
+.no-video {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: #999;
+}
+
+.danger-overlay {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(255, 77, 79, 0.9);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.danger-icon {
+  font-size: 20px;
+}
+
+/* 统计面板 */
+.stats-panel-card {
+  flex-shrink: 0;
+}
+
+.stats-panel-card .ant-card-body {
+  padding: 12px;
+}
+
+/* 检测物品显示面板 */
+.detection-panel-card {
+  height: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.detection-panel-card .ant-card-body {
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.detection-panel {
+  height: 100%;
+}
+
+.detection-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detection-item {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #f6ffed;
+  border: 1px solid #b7eb8f;
+}
+
+.detection-item.danger {
+  background: #fff2f0;
+  border-color: #ffccc7;
+}
+
+.detection-item.safe {
+  background: #f6ffed;
+  border-color: #b7eb8f;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.item-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.detection-item.danger .item-name {
+  color: #ff4d4f;
+}
+
+.no-detection {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #999;
+}
+
+.no-detection p {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* ========== 响应式布局 ========== */
+
+/* 大屏幕 (>= 1200px) - 三栏布局 */
+@media (min-width: 1200px) {
+  .tool-detection {
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .video-wrapper {
+    flex-direction: row;
+  }
+  
+  .detection-panel-card {
+    width: 280px;
+  }
+}
+
+/* 中等屏幕 (992px - 1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .detection-panel-card {
+    width: 220px;
+  }
+}
+
+/* 平板/小屏幕 (768px - 991px) - 两栏布局 */
+@media (min-width: 768px) and (max-width: 991px) {
+  .tool-detection .ant-col:first-child,
+  .tool-detection .ant-col:last-child {
+    height: auto;
+    position: static;
+    margin-bottom: 16px;
+  }
+  
+  .video-wrapper {
+    flex-direction: column;
+    height: auto;
+  }
+  
+  .video-card {
+    min-height: 300px;
+  }
+  
+  .detection-panel-card {
+    width: 100%;
+    max-height: 200px;
+  }
+}
+
+/* 手机端 (< 768px) - 单栏布局 */
+@media (max-width: 767px) {
+  .tool-detection {
+    height: auto;
+    min-height: 100%;
+    overflow-y: auto;
+  }
+  
+  .tool-detection .ant-row {
+    flex-direction: column;
+  }
+  
+  .tool-detection .ant-col:first-child,
+  .tool-detection .ant-col:last-child {
+    height: auto;
+    position: static;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 16px;
+  }
+  
+  .camera-list-card {
+    margin-bottom: 16px;
+  }
+  
+  .video-wrapper {
+    flex-direction: column;
+    height: auto;
+  }
+  
+  .video-card {
+    min-height: 250px;
+  }
+  
+  .video-container {
+    min-height: 200px;
+  }
+  
+  .detection-panel-card {
+    width: 100%;
+    margin-top: 16px;
+  }
+  
+  .detection-item-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}

@@ -1,0 +1,15 @@
+.alarm-history {
+  height: 100%;
+}
+
+.alarm-history .ant-card {
+  height: 100%;
+}
+
+.alarm-history .ant-card-body {
+  padding: 16px;
+}
+
+.alarm-history .ant-table-wrapper {
+  margin-top: 0;
+}

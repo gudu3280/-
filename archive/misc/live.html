@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>实时画面</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  #v{width:100%;height:100%;object-fit:contain;display:block}
+</style>
+</head>
+<body>
+<img id="v" alt="live">
+<script>
+  var img = document.getElementById('v');
+  var camId = null;
+  function useSnapshot(){
+    img.src = '/api/camera/' + camId + '/snapshot?t=' + Date.now();
+  }
+  fetch('/api/camera/list').then(function(r){return r.json();}).then(function(d){
+    var cams = d.cameras || [];
+    var cam = cams.find(function(c){return c.status==='connected';}) || cams[0];
+    if(!cam){ return; }
+    camId = cam.id;
+    img.src = '/api/camera/' + camId + '/mjpeg';
+    // MJPEG 断流时降级为 2 秒轮询截图
+    var errs = 0;
+    img.onerror = function(){
+      if(++errs > 2){
+        img.onerror = null;
+        useSnapshot();
+        setInterval(useSnapshot, 2000);
+      }
+    };
+  });
+</script>
+</body>
+</html>

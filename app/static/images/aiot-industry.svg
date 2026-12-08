@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <!-- 渐变定义 -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="50%" style="stop-color:#16213e"/>
+      <stop offset="100%" style="stop-color:#0f3460"/>
+    </linearGradient>
+    <linearGradient id="nodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4facfe"/>
+      <stop offset="100%" style="stop-color:#00f2fe"/>
+    </linearGradient>
+    <linearGradient id="aiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea"/>
+      <stop offset="100%" style="stop-color:#764ba2"/>
+    </linearGradient>
+    <linearGradient id="dangerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f093fb"/>
+      <stop offset="100%" style="stop-color:#f5576c"/>
+    </linearGradient>
+    <linearGradient id="safeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#43e97b"/>
+      <stop offset="100%" style="stop-color:#38f9d7"/>
+    </linearGradient>
+    <!-- 发光效果 -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowStrong">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  
+  <!-- 网格背景 -->
+  <g opacity="0.1">
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#4facfe" stroke-width="0.5"/>
+    </pattern>
+    <rect width="800" height="600" fill="url(#grid)"/>
+  </g>
+  
+  <!-- 连接线 - 数据流 -->
+  <g stroke-width="2" fill="none" opacity="0.6">
+    <!-- 中心AI到设备 -->
+    <path d="M400 300 Q300 200 180 180" stroke="url(#nodeGrad)" stroke-dasharray="8,4">
+      <animate attributeName="stroke-dashoffset" from="0" to="24" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M400 300 Q500 200 620 180" stroke="url(#nodeGrad)" stroke-dasharray="8,4">
+      <animate attributeName="stroke-dashoffset" from="0" to="24" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M400 300 Q300 400 180 420" stroke="url(#nodeGrad)" stroke-dasharray="8,4">
+      <animate attributeName="stroke-dashoffset" from="0" to="24" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M400 300 Q500 400 620 420" stroke="url(#nodeGrad)" stroke-dasharray="8,4">
+      <animate attributeName="stroke-dashoffset" from="0" to="24" dur="2s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  
+  <!-- 设备节点 - 左上：摄像头 -->
+  <g transform="translate(140, 140)">
+    <circle cx="40" cy="40" r="45" fill="rgba(79,172,254,0.15)" filter="url(#glow)"/>
+    <circle cx="40" cy="40" r="35" fill="url(#nodeGrad)" opacity="0.9"/>
+    <rect x="20" y="25" width="40" height="25" rx="5" fill="#fff"/>
+    <circle cx="40" cy="37" r="8" fill="#333"/>
+    <circle cx="40" cy="37" r="4" fill="url(#nodeGrad)"/>
+    <text x="40" y="95" text-anchor="middle" fill="#4facfe" font-size="12" font-weight="bold">视频监控</text>
+  </g>
+  
+  <!-- 设备节点 - 右上：传感器 -->
+  <g transform="translate(580, 140)">
+    <circle cx="40" cy="40" r="45" fill="rgba(102,126,234,0.15)" filter="url(#glow)"/>
+    <circle cx="40" cy="40" r="35" fill="url(#aiGrad)" opacity="0.9"/>
+    <path d="M25 50 L40 25 L55 50 Z" fill="#fff" opacity="0.9"/>
+    <circle cx="40" cy="42" r="5" fill="#fff"/>
+    <text x="40" y="95" text-anchor="middle" fill="#667eea" font-size="12" font-weight="bold">环境传感</text>
+  </g>
+  
+  <!-- 设备节点 - 左下：机械臂 -->
+  <g transform="translate(140, 380)">
+    <circle cx="40" cy="40" r="45" fill="rgba(240,147,251,0.15)" filter="url(#glow)"/>
+    <circle cx="40" cy="40" r="35" fill="url(#dangerGrad)" opacity="0.9"/>
+    <rect x="25" y="50" width="30" height="15" rx="3" fill="#fff"/>
+    <rect x="35" y="20" width="10" height="35" rx="2" fill="#fff"/>
+    <circle cx="40" cy="20" r="8" fill="#fff"/>
+    <text x="40" y="95" text-anchor="middle" fill="#f093fb" font-size="12" font-weight="bold">生产设备</text>
+  </g>
+  
+  <!-- 设备节点 - 右下：安全检测 -->
+  <g transform="translate(580, 380)">
+    <circle cx="40" cy="40" r="45" fill="rgba(67,233,123,0.15)" filter="url(#glow)"/>
+    <circle cx="40" cy="40" r="35" fill="url(#safeGrad)" opacity="0.9"/>
+    <path d="M40 20 L55 30 L55 50 L40 60 L25 50 L25 30 Z" fill="#fff" opacity="0.9"/>
+    <path d="M32 40 L38 46 L50 34" stroke="url(#safeGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <text x="40" y="95" text-anchor="middle" fill="#43e97b" font-size="12" font-weight="bold">安全检测</text>
+  </g>
+  
+  <!-- 中心AI核心 -->
+  <g transform="translate(400, 300)">
+    <!-- 外圈脉冲 -->
+    <circle cx="0" cy="0" r="80" fill="none" stroke="url(#aiGrad)" stroke-width="2" opacity="0.3">
+      <animate attributeName="r" values="70;90;70" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.1;0.3" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="70" fill="none" stroke="url(#aiGrad)" stroke-width="1" opacity="0.5">
+      <animate attributeName="r" values="60;80;60" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0.2;0.5" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- 核心 -->
+    <circle cx="0" cy="0" r="55" fill="rgba(102,126,234,0.2)" filter="url(#glowStrong)"/>
+    <circle cx="0" cy="0" r="50" fill="url(#aiGrad)" filter="url(#glow)"/>
+    
+    <!-- AI文字 -->
+    <text x="0" y="8" text-anchor="middle" fill="#fff" font-size="28" font-weight="bold" font-family="Arial">AI</text>
+    <text x="0" y="28" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="10">CORE</text>
+  </g>
+  
+  <!-- 数据流动粒子 -->
+  <g fill="url(#nodeGrad)">
+    <circle r="3" opacity="0.8">
+      <animateMotion dur="3s" repeatCount="indefinite" path="M180 180 Q300 200 400 300"/>
+    </circle>
+    <circle r="3" opacity="0.8">
+      <animateMotion dur="3s" repeatCount="indefinite" path="M620 180 Q500 200 400 300"/>
+    </circle>
+    <circle r="3" opacity="0.8">
+      <animateMotion dur="3s" repeatCount="indefinite" path="M180 420 Q300 400 400 300"/>
+    </circle>
+    <circle r="3" opacity="0.8">
+      <animateMotion dur="3s" repeatCount="indefinite" path="M620 420 Q500 400 400 300"/>
+    </circle>
+  </g>
+  
+  <!-- 危险行为检测标识 -->
+  <g transform="translate(300, 150)">
+    <rect x="-30" y="-12" width="60" height="24" rx="12" fill="rgba(245,108,108,0.9)" filter="url(#glow)"/>
+    <text x="0" y="5" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">危险检测</text>
+  </g>
+  
+  <!-- 实时感知标识 -->
+  <g transform="translate(500, 150)">
+    <rect x="-30" y="-12" width="60" height="24" rx="12" fill="rgba(103,194,58,0.9)" filter="url(#glow)"/>
+    <text x="0" y="5" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">实时感知</text>
+  </g>
+  
+  <!-- 底部标题 -->
+  <g transform="translate(400, 520)">
+    <text x="0" y="0" text-anchor="middle" fill="#fff" font-size="20" font-weight="bold" font-family="Arial, sans-serif">
+      基于AIoT的工业现场设备互联
+    </text>
+    <text x="0" y="30" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="14" font-family="Arial, sans-serif">
+      产线危险行为实时感知系统
+    </text>
+  </g>
+  
+  <!-- 装饰元素 -->
+  <g opacity="0.3">
+    <circle cx="50" cy="50" r="30" fill="none" stroke="url(#nodeGrad)" stroke-width="1"/>
+    <circle cx="750" cy="50" r="30" fill="none" stroke="url(#aiGrad)" stroke-width="1"/>
+    <circle cx="50" cy="550" r="30" fill="none" stroke="url(#dangerGrad)" stroke-width="1"/>
+    <circle cx="750" cy="550" r="30" fill="none" stroke="url(#safeGrad)" stroke-width="1"/>
+  </g>
+</svg>

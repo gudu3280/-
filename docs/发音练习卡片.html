@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>发音练习卡片</title><style>
+@page { size: A4; margin: 20mm 18mm; }
+* { box-sizing: border-box; }
+body { font-family: "SimSun", "宋体", "Times New Roman", serif;
+       font-size: 11pt; line-height: 1.85; color: #000; margin: 20px 40px; }
+h1 { font-family: "SimHei", "黑体", sans-serif; font-size: 17pt; color: #000;
+     text-align: center; margin: 0 0 14px 0; }
+body > h1 { border-bottom: 2px solid #000; padding-bottom: 10px; }
+h2 { font-family: "SimHei", "黑体", sans-serif; font-size: 13pt; color: #000;
+     margin: 22px 0 10px; padding-bottom: 4px; border-bottom: 1.5px solid #444;
+     page-break-after: avoid; }
+h3 { font-family: "SimHei", "黑体", sans-serif; font-size: 11.5pt; color: #000;
+     margin: 15px 0 6px; page-break-after: avoid; }
+p { margin: 6px 0; }
+strong { font-weight: bold; }
+a { color: #000; text-decoration: none; }
+ul, ol { margin: 6px 0; padding-left: 28px; }
+li { margin: 3px 0; }
+blockquote { margin: 10px 0; padding: 7px 13px; background: #f7f7f7;
+             border-left: 3px solid #777; color: #222;
+             page-break-inside: avoid; }
+blockquote p { margin: 4px 0; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 10pt; }
+th { background: #eee; font-weight: bold; }
+th, td { border: 1px solid #555; padding: 5px 8px; text-align: left; vertical-align: top; }
+tr { page-break-inside: avoid; }
+code { font-family: Consolas, "Courier New", monospace; background: #f0f0f0;
+       padding: 0 4px; border-radius: 2px; font-size: 9.5pt; }
+hr { border: none; border-top: 1px solid #999; margin: 18px 0; }
+</style></head><body><h1>答辩/面试英文术语发音练习卡片</h1>
+<blockquote>
+<p>用法：每天读 3 遍。拿不准时<strong>用中文替代</strong>（如"边缘板子"代替"Jetson"）。</p>
+</blockquote>
+<hr />
+<h2>一、硬件与平台（高频）</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>拼音</th>
+<th>含义/备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Jetson</strong></td>
+<td>jié sēn</td>
+<td>NVIDIA 边缘计算板（不是"杰特森"）</td>
+</tr>
+<tr>
+<td><strong>Orin</strong></td>
+<td>ōu ruì</td>
+<td>Jetson Orin Nano（我们的部署板）</td>
+</tr>
+<tr>
+<td><strong>RK3588</strong></td>
+<td>RK sān wǔ bā bā</td>
+<td>瑞芯微 NPU 板</td>
+</tr>
+<tr>
+<td><strong>CUDA</strong></td>
+<td>kù dá</td>
+<td>NVIDIA GPU 加速框架</td>
+</tr>
+<tr>
+<td><strong>NPU</strong></td>
+<td>N-P-U</td>
+<td>神经网络处理器</td>
+</tr>
+<tr>
+<td><strong>GPU</strong></td>
+<td>G-P-U</td>
+<td>图形处理器</td>
+</tr>
+<tr>
+<td><strong>PLC</strong></td>
+<td>P-L-C</td>
+<td>可编程逻辑控制器</td>
+</tr>
+<tr>
+<td><strong>Modbus</strong></td>
+<td>mó dé ba sī</td>
+<td>工业通信协议</td>
+</tr>
+<tr>
+<td><strong>GPIO</strong></td>
+<td>G-P-I-O</td>
+<td>通用输入输出</td>
+</tr>
+<tr>
+<td><strong>SSH</strong></td>
+<td>S-S-H</td>
+<td>远程登录</td>
+</tr>
+<tr>
+<td><strong>SFTP</strong></td>
+<td>S-F-T-P</td>
+<td>安全文件传输</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>二、模型与算法（核心）</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>拼音</th>
+<th>含义/备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>YOLO</strong></td>
+<td>yōu lóu</td>
+<td>You Only Look Once（不是"腰楼"）</td>
+</tr>
+<tr>
+<td><strong>ONNX</strong></td>
+<td>áng kè sī</td>
+<td>开放神经网络交换格式</td>
+</tr>
+<tr>
+<td><strong>NMS</strong></td>
+<td>N-M-S</td>
+<td>非极大值抑制</td>
+</tr>
+<tr>
+<td><strong>mAP</strong></td>
+<td>m-A-P</td>
+<td>平均精度均值</td>
+</tr>
+<tr>
+<td><strong>IOU</strong></td>
+<td>I-O-U</td>
+<td>交并比</td>
+</tr>
+<tr>
+<td><strong>FP32</strong></td>
+<td>FP sān shí èr</td>
+<td>32 位浮点</td>
+</tr>
+<tr>
+<td><strong>INT8</strong></td>
+<td>INT bā</td>
+<td>8 位整数（量化）</td>
+</tr>
+<tr>
+<td><strong>EP</strong></td>
+<td>E-P</td>
+<td>Execution Provider（推理后端）</td>
+</tr>
+<tr>
+<td><strong>ROI</strong></td>
+<td>R-O-I</td>
+<td>感兴趣区域</td>
+</tr>
+<tr>
+<td><strong>anchor-free</strong></td>
+<td>ān kě fú lǐ</td>
+<td>无锚框设计</td>
+</tr>
+<tr>
+<td><strong>letterbox</strong></td>
+<td>lái tè hé zi</td>
+<td>等比缩放填充</td>
+</tr>
+<tr>
+<td><strong>ensemble</strong></td>
+<td>áng sāng bó</td>
+<td>集成/融合（⚠️ 对外不提）</td>
+</tr>
+<tr>
+<td><strong>stride</strong></td>
+<td>sī zhuī dé</td>
+<td>步长/间隔（⚠️ 对外不提）</td>
+</tr>
+<tr>
+<td><strong>FP-Gate</strong></td>
+<td>FP gài tè</td>
+<td>几何误报门</td>
+</tr>
+<tr>
+<td><strong>BoT-SORT</strong></td>
+<td>bó tè suǒ tè</td>
+<td>目标跟踪算法</td>
+</tr>
+<tr>
+<td><strong>RT-DETR</strong></td>
+<td>R-T-DETR</td>
+<td>实时检测 Transformer</td>
+</tr>
+<tr>
+<td><strong>Faster R-CNN</strong></td>
+<td>fǎ sī tè R-C-N-N</td>
+<td>两阶段检测器</td>
+</tr>
+<tr>
+<td><strong>DETR</strong></td>
+<td>dé tè</td>
+<td>Detection Transformer</td>
+</tr>
+<tr>
+<td><strong>VLM</strong></td>
+<td>V-L-M</td>
+<td>视觉语言模型</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>三、指标与数字（必背）</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>读法</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>33.8ms</strong></td>
+<td>"三十三点八 毫秒"</td>
+<td>单帧推理时间</td>
+</tr>
+<tr>
+<td><strong>15fps</strong></td>
+<td>"十五 F-P-S"</td>
+<td>相机帧率上限</td>
+</tr>
+<tr>
+<td><strong>mAP@0.5</strong></td>
+<td>"m-A-P at 零点五"</td>
+<td>IOU 阈值 0.5</td>
+</tr>
+<tr>
+<td><strong>0.652</strong></td>
+<td>"零点六五二"</td>
+<td>mAP@0.5 数值</td>
+</tr>
+<tr>
+<td><strong>640×640</strong></td>
+<td>"六百四十 乘 六百四十"</td>
+<td>输入分辨率</td>
+</tr>
+<tr>
+<td><strong>11 类</strong></td>
+<td>"十一类"</td>
+<td>检测类别数</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>四、工程与部署（实操）</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>拼音</th>
+<th>含义/备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>systemd</strong></td>
+<td>xī sī tì mǔ</td>
+<td>Linux 服务管理</td>
+</tr>
+<tr>
+<td><strong>journalctl</strong></td>
+<td>zhé nuò kòng tóu</td>
+<td>日志查看命令</td>
+</tr>
+<tr>
+<td><strong>RSS</strong></td>
+<td>R-S-S</td>
+<td>内存占用指标</td>
+</tr>
+<tr>
+<td><strong>OOM</strong></td>
+<td>O-O-M</td>
+<td>Out Of Memory</td>
+</tr>
+<tr>
+<td><strong>GIL</strong></td>
+<td>G-I-L</td>
+<td>Python 全局解释器锁</td>
+</tr>
+<tr>
+<td><strong>RAG</strong></td>
+<td>ruì gé</td>
+<td>检索增强生成</td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>éi jīn tè</td>
+<td>智能体</td>
+</tr>
+<tr>
+<td><strong>Prompt</strong></td>
+<td>pǔ rào mǔ tè</td>
+<td>提示词</td>
+</tr>
+<tr>
+<td><strong>Transformer</strong></td>
+<td>chuán sī fú mò</td>
+<td>注意力机制架构</td>
+</tr>
+<tr>
+<td><strong>LLM</strong></td>
+<td>L-L-M</td>
+<td>大语言模型</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>五、练习方法</h2>
+<h3>1. 分组朗读（每天 3 遍）</h3>
+<ul>
+<li><strong>第 1 遍</strong>：只看拼音，读出英文</li>
+<li><strong>第 2 遍</strong>：看 IPA 音标，纠正发音</li>
+<li><strong>第 3 遍</strong>：随机抽查，快速反应</li>
+</ul>
+<h3>2. 录音对比</h3>
+<ul>
+<li>用手机录自己读的音频</li>
+<li>对比有道词典/Google 翻译的发音</li>
+<li>重点纠正常错音（Jetson、YOLO、CUDA）</li>
+</ul>
+<h3>3. 应急策略</h3>
+<ul>
+<li><strong>拿不准就换中文</strong>："边缘板子"代替"Jetson"，"检测模型"代替"YOLO"</li>
+<li><strong>慢速清晰</strong>：宁可慢一点读准，不要快而含糊</li>
+<li><strong>提前准备</strong>：把高频术语（前 10 个）背熟，其他随缘</li>
+</ul>
+<hr />
+<h2>六、高频 TOP 10（必会）</h2>
+<p>答辩/面试最可能说出口的 10 个术语，<strong>必须读准</strong>：</p>
+<ol>
+<li><strong>Jetson</strong> → jié sēn</li>
+<li><strong>YOLO</strong> → yōu lóu</li>
+<li><strong>ONNX</strong> → áng kè sī</li>
+<li><strong>CUDA</strong> → kù dá</li>
+<li><strong>mAP</strong> → m-A-P</li>
+<li><strong>NMS</strong> → N-M-S</li>
+<li><strong>IOU</strong> → I-O-U</li>
+<li><strong>PLC</strong> → P-L-C</li>
+<li><strong>Modbus</strong> → mó dé ba sī</li>
+<li><strong>Orin</strong> → ōu ruì</li>
+</ol>
+<hr />
+<h2>七、常见错误对照</h2>
+<table>
+<thead>
+<tr>
+<th>❌ 错误读法</th>
+<th>✅ 正确读法</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>杰特森</td>
+<td><strong>jié sēn</strong></td>
+<td>Jetson 只有两个音节</td>
+</tr>
+<tr>
+<td>腰楼</td>
+<td><strong>yōu lóu</strong></td>
+<td>YOLO = You Only Look Once</td>
+</tr>
+<tr>
+<td>昂克斯斯</td>
+<td><strong>áng kè sī</strong></td>
+<td>ONNX 结尾是 /ks/ 不是 /ksəs/</td>
+</tr>
+<tr>
+<td>丘达</td>
+<td><strong>kù dá</strong></td>
+<td>CUDA 不是 "丘达"</td>
+</tr>
+<tr>
+<td>杰特森 奥瑞恩</td>
+<td><strong>jié sēn ōu ruì</strong></td>
+<td>Jetson Orin Nano</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<blockquote>
+<p>💡 <strong>提示</strong>：答辩时紧张容易发音变形，提前练习到肌肉记忆。如果实在拿不准，<strong>用中文描述</strong>（如"NVIDIA 的边缘计算板"代替"Jetson"）也不会扣分，清晰比发音更重要。</p>
+</blockquote></body></html>

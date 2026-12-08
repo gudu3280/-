@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>视觉项目_简历面试</title><style>
+@page { size: A4; margin: 20mm 18mm; }
+* { box-sizing: border-box; }
+body { font-family: "SimSun", "宋体", "Times New Roman", serif;
+       font-size: 11pt; line-height: 1.85; color: #000; margin: 20px 40px; }
+h1 { font-family: "SimHei", "黑体", sans-serif; font-size: 17pt; color: #000;
+     text-align: center; margin: 0 0 14px 0; }
+body > h1 { border-bottom: 2px solid #000; padding-bottom: 10px; }
+h2 { font-family: "SimHei", "黑体", sans-serif; font-size: 13pt; color: #000;
+     margin: 22px 0 10px; padding-bottom: 4px; border-bottom: 1.5px solid #444;
+     page-break-after: avoid; }
+h3 { font-family: "SimHei", "黑体", sans-serif; font-size: 11.5pt; color: #000;
+     margin: 15px 0 6px; page-break-after: avoid; }
+p { margin: 6px 0; }
+strong { font-weight: bold; }
+a { color: #000; text-decoration: none; }
+ul, ol { margin: 6px 0; padding-left: 28px; }
+li { margin: 3px 0; }
+blockquote { margin: 10px 0; padding: 7px 13px; background: #f7f7f7;
+             border-left: 3px solid #777; color: #222;
+             page-break-inside: avoid; }
+blockquote p { margin: 4px 0; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 10pt; }
+th { background: #eee; font-weight: bold; }
+th, td { border: 1px solid #555; padding: 5px 8px; text-align: left; vertical-align: top; }
+tr { page-break-inside: avoid; }
+code { font-family: Consolas, "Courier New", monospace; background: #f0f0f0;
+       padding: 0 4px; border-radius: 2px; font-size: 9.5pt; }
+hr { border: none; border-top: 1px solid #999; margin: 18px 0; }
+</style></head><body><h1>视觉项目：简历与面试材料</h1>
+<blockquote>
+<p>面试和答辩的区别：评委看团队成果，面试官验证"你个人"。所有回答围绕"我做了什么、为什么这么做、结果如何"。</p>
+<p>校招面试不按题库问，90% 是三连：<strong>介绍项目 → 你负责什么 → 什么难点</strong>。后面的技术追问都长在你自己说出的词上——所以先背三连，再记住"钩子表"。</p>
+<p>⚠️ <strong>统一口径（先背）</strong>：对外只讲<strong>单模型 YOLO（检测模型）v26</strong>——不提三路融合、不提 v13、不提 1280。能力归因到"<strong>训练增强 + 阈值调优</strong>"，扩展方向说"增加高分辨率分支或重训"。被追问"远距离小目标漏检/工具吸烟怎么检出"："YOLO（检测模型）v26 在 640 分辨率下对已知类别置信度最高，训练阶段通过数据增强和阈值调优覆盖主要场景；极端远距离小目标优先保障安全类准确率，后续可通过增加高分辨率分支或重训补充召回。"</p>
+</blockquote>
+<h2>一、简历项目经历（可直接复制）</h2>
+<p><strong>版本 A：5 条 bullet（详细版）</strong></p>
+<ul>
+<li>基于 YOLO（检测模型）26n 训练 11 类车间安全检测模型（火焰/烟雾/吸烟/跌倒/安全帽/拖鞋/4 类工具），mAP（精度指标）@0.5 65.2%，导出 ONNX（模型格式）部署至 Jetson（边缘板子）Orin Nano 边缘端，单帧 33.8ms 达实时</li>
+<li>完成 ONNX（模型格式）导出与板端部署调优（opset/静态 batch/图简化、CUDA（GPU 加速）推理加速），针对俯拍与远距离场景完成数据增强设计与分类别阈值调优</li>
+<li>设计 FP-Gate 几何误报门（跌倒宽高比先验、吸烟-头部空间关联）+ 分类别阈值 + 时序平滑四层误报治理体系，拦截站立误判跌倒（conf 0.72）等高频误报</li>
+<li>实现检测 → PLC（控制器）报警联动（Modbus（工业协议）TCP 写 D680/D681/D682 寄存器，信号防抖 + 停摆看门狗自愈），支撑本地声光/断电联动与远程监控</li>
+<li>完成 RK3588(NPU) → Jetson（边缘板子）Orin Nano(CUDA（GPU 加速）) 跨平台迁移：ONNX（模型格式）管线按设备自动切换推理后端，systemd + nginx + Cloudflare 隧道生产化部署</li>
+</ul>
+<p><strong>版本 B：2 行精简版</strong></p>
+<ul>
+<li>主导化工安全巡检系统视觉方向：YOLO（检测模型）26n 11 类检测模型训练（数据增强 + 分类别阈值调优）与 Jetson（边缘板子）边缘部署（33.8ms/帧，实时）</li>
+<li>自研 FP-Gate 几何误报门 + 分类别阈值 + 时序平滑四层误报治理，打通检测 → Modbus TCP → PLC 报警联动全链路</li>
+</ul>
+<p><strong>版本 C：一句话版</strong></p>
+<ul>
+<li>负责安全巡检系统视觉方向：11 类 YOLO 模型训练、边缘端部署与误报治理，检测 → PLC 联动全链路。</li>
+</ul>
+<h2>二、面试开场：项目介绍</h2>
+<p><strong>1 分钟版：</strong></p>
+<blockquote>
+<p>比赛项目是化工车间安全巡检系统，基于研华 WISE-IoT 平台。我负责整个视觉方向：从数据采集标注、训练 11 类安全目标检测模型，到部署在 Jetson（边缘板子）上，再到误报治理和检测联动 PLC（控制器）报警的完整链路。模型单帧 33.8ms，板端实时。最有挑战的是误报治理——纯调阈值解决不了真目标和误报物分数重叠的问题，我们设计了几何先验门 + 分类别阈值 + 时序平滑四层防线，现场高频误报基本压干净了。</p>
+</blockquote>
+<p><strong>3 分钟版</strong>：1 分钟版之后接下面两个故事。</p>
+<h2>三、两个核心故事（被问"最大难点"时讲）</h2>
+<p><strong>故事 1：1280 输入已知类崩塌（体现工程决策力）</strong></p>
+<blockquote>
+<p>想提升远距离小目标召回，把输入从 640 提到 1280，结果同权重下已知类分数结构性崩塌：安全帽 0.617 → 0.078，跌倒 0.751 → 0.473，安全类直接漏检——因为模型是在 640 输入分布上训练的，1280 相当于域外输入。权衡后坚持 640 路线：分辨率不是越大越好，输入要和训练分布一致；靠训练增强和分类别阈值调优覆盖主要场景，极端远距离小目标优先保障安全类准确率，增加高分辨率分支或针对性重训作为后续扩展方向。</p>
+</blockquote>
+<p><strong>故事 2：纯阈值无解的分数重叠（体现算法思维）</strong></p>
+<blockquote>
+<p>俯拍机位下站立/坐姿被误判为跌倒，置信度 0.72~0.82，和真目标分数重叠，纯调阈值必然顾此失彼。解决办法是引入额外判别维度：真倒地的人框是横的（宽高比 1.5~3.0），竖直框直接拦；真烟必然在嘴边，烟框附近必须有头才放行。几十行确定性代码解决了需要大量难例重训的问题，可解释、可在线调整。</p>
+</blockquote>
+<h2>四、必问三连 + 追问树</h2>
+<p><strong>必问三连（90% 出现，先背死）：</strong></p>
+<ol>
+<li><strong>"介绍一下这个项目"</strong> → 第二节 1 分钟版</li>
+<li><strong>"你在里面负责什么？"</strong> → 视觉全链路：数据标注 → 训练/导出 → 板端部署 → 误报治理 → PLC 联动；硬件和平台是队友，我做对接</li>
+<li><strong>"遇到最大的困难是什么？"</strong> → 第三节两个故事挑一个讲</li>
+</ol>
+<p><strong>追问树：你说的词 = 钩子，钩子后面要挂得住——</strong></p>
+<table>
+<thead>
+<tr>
+<th>你说出的词</th>
+<th>大概率被追问</th>
+<th>接法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"640" / "为什么不用更高分辨率"</td>
+<td>1280 会怎样？远距离漏检怎么办？</td>
+<td>故事 1（崩塌实验）+ 扩展口径（高分辨率分支/重训是后续方向）</td>
+</tr>
+<tr>
+<td>"误报治理" / "几何门"</td>
+<td>误报率降了多少？怎么验证的？</td>
+<td>诚实答：日志驱动迭代，举拦截案例 0.72</td>
+</tr>
+<tr>
+<td>"部署 Jetson" / "33.8ms"</td>
+<td>怎么测的？为什么不用 TensorRT？</td>
+<td>CUDA EP 采样均值说清口径；TRT 冷构建会挂起</td>
+</tr>
+<tr>
+<td>"PLC 联动" / "Modbus"</td>
+<td>寄存器怎么分配？信号怎么防卡死？</td>
+<td>D680/D681/D682，防抖 + 停摆看门狗清零</td>
+</tr>
+<tr>
+<td>"mAP 65.2%"</td>
+<td>为什么不高？两个 mAP 什么区别？</td>
+<td>11 类平均、工具类拉低；IOU 口径差异</td>
+</tr>
+</tbody>
+</table>
+<p><strong>节奏是你引导的</strong>：多讲你熟的钩子（误报治理、部署链路），少提你不想被追的。没说出的词不会被追——这是面试和答辩最大的不同。</p>
+<p><strong>行为题（中小概率）：</strong></p>
+<ul>
+<li>"团队有分歧怎么办？" → 寄存器分配解耦：视觉只写电平、PLC 只读、看门狗兜底清零，避免两边抢寄存器卡死信号</li>
+<li>"重新做会怎么改进？" → 增加高分辨率分支或针对性重训补远距离召回 / 未戴帽逻辑落地 / 难例回灌逐步替代规则门 / 端到端延迟提前实测</li>
+<li>"你的收获？" → 从"能跑"到"能用"：指标之外的工程——误报治理、信号防卡死、跨平台迁移</li>
+</ul>
+<h2>五、诚实红线（简历别写 / 面试别说）</h2>
+<ul>
+<li><strong>单模型口径</strong>：不主动提三路融合/1280/v13；被问"用了几个模型"答"生产主模型一个 YOLOv26"（现场演示别展示模型日志，工具检测页的辅助模型在日志里可见）</li>
+<li>没有实测的"误报率降低 X%"别写，写"拦截案例 + 分数证据"更稳</li>
+<li>"未戴安全帽识别"别写成已上线功能（模型有 head/helmet 双类，报警逻辑未实现）</li>
+<li>烟雾传感器别写"多源融合判定"（无跨模态融合代码），写"双通道互为冗余"</li>
+</ul>
+<h2>六、数字小卡（面试带一份）</h2>
+<ul>
+<li>11 类 | mAP（精度指标）@0.5 65.2% / mAP@0.5:0.95 48.9% | P 0.729 / R 0.640</li>
+<li>单帧 33.8ms ≈ 30fps（s 版 60.6ms）| 相机输出上限 15fps（瓶颈在相机）</li>
+<li>安全类阈值 0.50 / 工具类 0.35~0.40 | 连续 3 帧确认</li>
+<li>PLC（控制器）：D680 吸烟 / D681 着火 / D682 工具归位 | 看门狗 3s</li>
+<li>训练 300 轮、640×640、batch 16、混合精度</li>
+</ul></body></html>
